@@ -22,6 +22,8 @@ from .local_transcript import TranscriptConflict, TranscriptStore
 from .verified_volition import VerifiedVolitionGoalProvider
 
 
+import utils.transport
+import utils.session
 STATIC = Path(__file__).with_name("static")
 MAX_REQUEST = 24 * 1024
 MAX_MODEL_BYTES = 1024 * 1024

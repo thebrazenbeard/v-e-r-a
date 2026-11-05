@@ -24,6 +24,8 @@ from .persona_seed import (load_pinned_profile, persona_source_receipt,
 from .verified_volition import VerifiedVolitionGoalProvider
 
 
+import utils.transport
+import utils.session
 STATIC = Path(__file__).with_name("static")
 MAX_REQUEST = 24 * 1024
 MAX_MODEL_BYTES = 1024 * 1024

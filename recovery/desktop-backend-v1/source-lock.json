@@ -1,0 +1,19 @@
+{
+  "repository": "thebrazenbeard/v-e-r-a",
+  "commit": "3f8a3157d9903005317e2fa3306479698f2fe285",
+  "tree": "c09afe99b4d3f6de7da39c18be155ed710d4d375",
+  "files": {
+    "interface/__init__.py": "7c464f1ea567f80be127e46d6d6376d4bf246c28",
+    "interface/server.py": "cf72f5e4738cfc9433f6010f38882dc1a7de496c",
+    "interface/local_transcript.py": "2e9a85c5af35cf4c3247f8dd6dd61ccc80a32d42",
+    "interface/verified_volition.py": "53e3b86f6d6ccf6d6c527eeef381b33fd3cd6fd7",
+    "interface/goal_view.py": "656fd27f2401254eedeb1d5de76d32bf3ba3d2dd",
+    "interface/rollback_anchor.py": "dadac2657ac720db941efec8e93893dd5fd77ed2",
+    "interface/vault_acl.py": "74650be3ffdaeb2d8226cca179566c3e64de6bd9",
+    "interface/static/app.js": "30fe6a14bd27c2c86ce6c81d6e04be88d975f956",
+    "interface/static/index.html": "97c930c8a0336857a50abce9c9768b9a6df76c3d",
+    "interface/static/styles.css": "55bf67d9a68a187ec4f6786fd91f187cd08051c6",
+    "interface/static/vault.css": "26d1b749da714cd4865097181425e2ca89fc3948",
+    "components.json": "b08ebba911043a9211a6b1b09bba745767fb25fe"
+  }
+}

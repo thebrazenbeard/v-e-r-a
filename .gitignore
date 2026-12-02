@@ -12,3 +12,5 @@ clients/**/obj/
 clients/**/.vs/
 *.user
 *.suo
+config.bat
+node_modules

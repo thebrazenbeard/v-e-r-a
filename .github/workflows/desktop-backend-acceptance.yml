@@ -1,0 +1,52 @@
+name: Independent backend acceptance
+on:
+  push:
+    branches:
+      - recovery/desktop-backend-acceptance-20261202
+    paths:
+      - '.github/workflows/desktop-backend-acceptance.yml'
+      - 'recovery/desktop-backend-v1/accept_exact.py'
+permissions:
+  contents: read
+  actions: read
+  attestations: read
+jobs:
+  acceptance:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.17'
+          architecture: x64
+      - name: Download exact build and verify provenance
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = (gh --version | Select-Object -First 1)
+          Write-Output $v
+          if ($v -notmatch 'gh version ([0-9]+\.[0-9]+\.[0-9]+)') { throw 'unknown gh version' }
+          if ([version]$Matches[1] -lt [version]'2.102.0') { throw 'gh verifier lacks current workflow identity fix' }
+          gh run download 46904715414 --repo thebrazenbeard/v-e-r-a --name vera-response-only-backend-candidate --dir accepted-input
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = 'accepted-input/dist/VeraDesktopCodec.exe'
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant() -ne '30b17638deea0fc28fbe1ea734d908a716ac356b391aa13be0f58c80a43d035e') { throw 'backend digest mismatch' }
+          gh attestation verify $exe --repo thebrazenbeard/v-e-r-a --cert-identity 'https://github.com/thebrazenbeard/v-e-r-a/.github/workflows/desktop-backend-recovery.yml@refs/heads/recovery/desktop-backend-20261202' --source-digest 8555a5cf945031bc6075f34a792a5bd91b09b9ab --source-ref refs/heads/recovery/desktop-backend-20261202 --deny-self-hosted-runners --format json > attestation-verification.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Actual synthetic conversation acceptance
+        shell: pwsh
+        run: python -I recovery/desktop-backend-v1/accept_exact.py accepted-input/dist/VeraDesktopCodec.exe acceptance-receipt.json
+      - name: Retain only acceptance evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vera-backend-acceptance-evidence
+          path: |
+            acceptance-receipt.json
+            attestation-verification.json
+          if-no-files-found: error
+          retention-days: 1
